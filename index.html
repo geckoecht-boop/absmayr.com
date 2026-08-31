@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Suchmaschinen-Optimierung (Google SEO) für 'absmayr' und 'absmayr.com' -->
+    <title>Familie Absmayr | Offizielle Webseite</title>
+    <meta name="description" content="Offizielle Kontaktseite von Familie Absmayr. Direkter Kontakt über info@absmayr.com.">
+    <meta name="keywords" content="Absmayr, Familie Absmayr, absmayr, absmayr.com, Kontakt Absmayr">
+    <meta name="author" content="Familie Absmayr">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://absmayr.com/">
+
+    <!-- Open Graph für Social Media & Google Snippet -->
+    <meta property="og:title" content="Familie Absmayr">
+    <meta property="og:description" content="Direkte Kontaktaufnahme über info@absmayr.com">
+    <meta property="og:image" content="absmayr.jpg">
+    <meta property="og:url" content="https://absmayr.com/">
+    <meta property="og:type" content="website">
+
+    <!-- Strukturierte Daten (Schema.org / JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Familie Absmayr",
+      "url": "https://absmayr.com",
+      "email": "info@absmayr.com",
+      "image": "https://absmayr.com/absmayr.jpg"
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            midnight: '#070d18',
+                            navy: '#0f1f38',
+                            deep: '#132a4e',
+                            emerald: '#059669',
+                            emeraldLight: '#10b981',
+                            accent: '#34d399',
+                            slateGlass: 'rgba(15, 31, 56, 0.75)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+                        serif: ['Cormorant Garamond', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Webfonts (Cormorant Garamond & Outfit) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #060b13;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.10) 0%, transparent 55%),
+                linear-gradient(180deg, #070d19 0%, #05080f 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Dezenter Maus-Lichtschein */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(37, 99, 235, 0.04) 40%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            transition: opacity 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        .premium-card {
+            background: linear-gradient(145deg, rgba(20, 35, 60, 0.82), rgba(9, 18, 33, 0.94));
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 25px 60px -15px rgba(0, 0, 0, 0.75),
+                0 0 35px -5px rgba(16, 185, 129, 0.12);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .inner-container {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glow-button-emerald {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 4px 20px -2px rgba(16, 185, 129, 0.35);
+        }
+        .glow-button-emerald:hover {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 25px 0px rgba(16, 185, 129, 0.5);
+        }
+
+        .glass-input {
+            background: rgba(8, 17, 31, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .glass-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+            outline: none;
+        }
+
+        /* Edler Text-Glanz-Effekt für den Familiennamen */
+        .luxury-name-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 60%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.12);
+        }
+
+        .subtle-glow-line {
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.8) 0%, rgba(16, 185, 129, 0.2) 60%, transparent 100%);
+        }
+
+        /* Scrollbars komplett unsichtbar machen */
+        .no-scrollbar::-webkit-scrollbar,
+        ::-webkit-scrollbar {
+            display: none !important;
+            width: 0px !important;
+            height: 0px !important;
+        }
+        .no-scrollbar,
+        body,
+        div {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.65;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-sans text-slate-200 flex flex-col justify-between selection:bg-emerald-500 selection:text-slate-950 p-4 sm:p-6 lg:p-8 relative">
+
+    <!-- Interaktive, dezente Hintergrund-Animation & Maus-Glow -->
+    <canvas id="bg-canvas"></canvas>
+    <div id="cursor-glow" class="opacity-0 md:opacity-100"></div>
+
+    <!-- Dezente Kopfzeile mit Domain-Badge -->
+    <header class="w-full max-w-xl mx-auto py-3 text-center relative z-10">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-xs font-mono tracking-widest uppercase shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>absmayr.com</span>
+        </div>
+    </header>
+
+    <!-- Haupt-Präsentation -->
+    <main class="w-full max-w-xl mx-auto my-auto py-4 relative z-10">
+        <div id="cardContainer" class="premium-card rounded-3xl overflow-hidden p-6 sm:p-10 text-center space-y-7">
+            
+            <!-- Familienfoto -->
+            <div class="relative w-full aspect-[4/3] max-h-72 rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                <img 
+                    src="IMG-20250727-WA0014.jpg" 
+                    alt="Familie Absmayr" 
+                    onerror="handleImageFallback(this)"
+                    class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-[#091221]/80 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+
+            <!-- Eleganter Familienname -->
+            <div class="space-y-2 py-1">
+                <div class="inline-flex items-center justify-center space-x-2.5">
+                    <span class="w-4 h-[1px] bg-emerald-400/60"></span>
+                    <span class="text-xs sm:text-sm font-light tracking-[0.35em] text-emerald-300 uppercase font-sans">
+                        Familie
+                    </span>
+                    <span class="w-4 h-[1px] bg-emerald-400/60"></span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-display font-semibold tracking-wide luxury-name-gradient">
+                    Absmayr
+                </h1>
+
+                <div class="w-16 h-0.5 subtle-glow-line mx-auto mt-2.5"></div>
+            </div>
+
+            <!-- Zentrale Kontakt-Box -->
+            <div class="inner-container rounded-2xl p-6 sm:p-7 text-white shadow-xl space-y-5">
+                
+                <div class="text-[11px] font-semibold tracking-[0.2em] text-slate-400 uppercase">
+                    Kontakt
+                </div>
+                
+                <!-- Hauptadresse -->
+                <div class="py-1">
+                    <a href="mailto:info@absmayr.com" class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-100 hover:text-emerald-400 transition-colors break-all">
+                        info@absmayr.com
+                    </a>
+                </div>
+
+                <!-- Aktions-Buttons: Direkt schreiben & Kopieren -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    
+                    <!-- Button 1: Sofort Nachricht verfassen (öffnet Formular) -->
+                    <button onclick="openMessageModal()" class="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl glow-button-emerald text-white font-medium text-sm transition-all hover:scale-[1.02] active:scale-[0.98]">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        Nachricht schreiben
+                    </button>
+
+                    <!-- Button 2: Adresse kopieren -->
+                    <button onclick="copyEmailToClipboard()" class="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 hover:text-white font-medium text-sm transition-all border border-slate-700/80 hover:scale-[1.02] active:scale-[0.98]">
+                        <svg class="w-4 h-4 mr-2 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        Adresse kopieren
+                    </button>
+                    
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Nachrichten-Modal (Direktes Kontaktformular) -->
+    <div id="messageModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="premium-card rounded-2xl max-w-lg w-full p-6 sm:p-8 text-left shadow-2xl relative border border-slate-700">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div>
+                    <h3 class="text-xl font-serif font-bold text-white">Nachricht an Familie Absmayr</h3>
+                    <p class="text-xs text-emerald-400 mt-0.5">Empfänger: info@absmayr.com</p>
+                </div>
+                <button onclick="closeModal('messageModal')" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" for="senderName">
+                        Ihr Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="senderName" 
+                        required 
+                        placeholder="Vorname Nachname" 
+                        class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" for="senderSubject">
+                        Betreff
+                    </label>
+                    <input 
+                        type="text" 
+                        id="senderSubject" 
+                        required 
+                        placeholder="Betreff Ihrer Anfrage" 
+                        class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" for="senderMessage">
+                        Nachricht
+                    </label>
+                    <textarea 
+                        id="senderMessage" 
+                        required 
+                        rows="4" 
+                        placeholder="Ihre Nachricht an info@absmayr.com..." 
+                        class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500 resize-none"
+                    ></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end space-x-3">
+                    <button type="button" onclick="closeModal('messageModal')" class="px-4 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                        Abbrechen
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl glow-button-emerald text-white text-sm font-semibold transition-all inline-flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                        Absenden
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dezente Fußzeile mit Impressum & Datenschutz -->
+    <footer class="w-full max-w-xl mx-auto py-5 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
+        <div>
+            &copy; <span id="currentYear"></span> Familie Absmayr &middot; <a href="https://absmayr.com" class="text-slate-400 hover:text-emerald-400 transition-colors font-medium">absmayr.com</a>
+        </div>
+        <div class="flex space-x-4">
+            <button onclick="openModal('impressumModal')" class="text-slate-400 hover:text-slate-200 transition-colors">
+                Impressum
+            </button>
+            <button onclick="openModal('datenschutzModal')" class="text-slate-400 hover:text-slate-200 transition-colors">
+                Datenschutz
+            </button>
+        </div>
+    </footer>
+
+    <!-- Impressum Modal -->
+    <div id="impressumModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="premium-card rounded-2xl max-w-md w-full p-6 text-left shadow-2xl relative border border-slate-700">
+            <h3 class="text-xl font-serif font-bold text-white mb-3">Impressum</h3>
+            <div class="space-y-3 text-sm text-slate-300 leading-relaxed max-h-80 overflow-y-auto">
+                <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+                <p>Familie Absmayr<br>Webseite: absmayr.com</p>
+                <p><strong>Kontakt:</strong><br>E-Mail: <a href="mailto:info@absmayr.com" class="text-emerald-400 font-medium">info@absmayr.com</a></p>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="closeModal('impressumModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-medium">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datenschutz Modal -->
+    <div id="datenschutzModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="premium-card rounded-2xl max-w-md w-full p-6 text-left shadow-2xl relative border border-slate-700">
+            <h3 class="text-xl font-serif font-bold text-white mb-3">Datenschutz</h3>
+            <div class="space-y-3 text-sm text-slate-300 leading-relaxed max-h-80 overflow-y-auto">
+                <p>Diese Website dient ausschließlich der Kontaktaufnahme mit Familie Absmayr. Es werden keinerlei Tracker oder Analyse-Cookies eingesetzt.</p>
+                <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="closeModal('datenschutzModal')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-sm font-medium">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kopier-Toast -->
+    <div id="copyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50 bg-slate-900/95 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center space-x-3 border border-emerald-500/50 backdrop-blur-md">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastText" class="text-sm font-medium">E-Mail-Adresse kopiert: info@absmayr.com</span>
+    </div>
+
+    <!-- Floating Chatbot Button (Unten rechts) -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <button id="chatToggleBtn" onclick="toggleChatWindow()" class="group relative flex items-center justify-center w-14 h-14 rounded-full glow-button-emerald text-white shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 focus:outline-none">
+            <!-- Chat Icon -->
+            <svg id="chatOpenIcon" class="w-6 h-6 transition-transform group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+            </svg>
+            <!-- Close Icon (wird im offenen Zustand gezeigt) -->
+            <svg id="chatCloseIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <!-- Grüner Puls-Punkt -->
+            <span class="absolute top-0 right-0 -mt-1 -mr-1 flex h-4 w-4">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-[#060b13]"></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Schwebendes Chatbot-Fenster -->
+    <div id="chatWindow" class="fixed bottom-24 right-4 sm:right-6 z-40 hidden w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-2xl premium-card border border-slate-700 shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform scale-95 opacity-0">
+        
+        <!-- Header -->
+        <div class="p-4 bg-gradient-to-r from-slate-900/90 via-emerald-950/40 to-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white">Absmayr Assistent</h4>
+                    <p class="text-[10px] text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online & Kostenlos
+                    </p>
+                </div>
+            </div>
+            <button onclick="toggleChatWindow()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Chat Nachrichtenbereich -->
+        <div id="chatMessages" class="p-4 space-y-3 h-72 overflow-y-auto no-scrollbar text-xs sm:text-sm">
+            <!-- Begrüßungsnachricht -->
+            <div class="flex items-start space-x-2">
+                <div class="w-6 h-6 rounded-full bg-emerald-950 border border-emerald-500/40 flex items-center justify-center text-emerald-300 text-[10px] shrink-0 font-bold">A</div>
+                <div class="bg-slate-800/90 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-none p-3 shadow-md max-w-[85%] leading-relaxed">
+                    Hallo! 👋 Ich bin der digitale Assistent von Familie Absmayr. Wie kann ich helfen?
+                </div>
+            </div>
+        </div>
+
+        <!-- Dauerhaft fixierte Schnellauswahl-Leiste direkt über dem Eingabefeld (ohne Scrollbalken) -->
+        <div id="chatSuggestions" class="px-3 py-2 bg-slate-950/70 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap z-20">
+            <button type="button" onclick="sendQuickReply('Wer seid ihr?')" class="px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-emerald-950 border border-slate-700 hover:border-emerald-500/50 text-[11px] text-slate-300 hover:text-emerald-300 transition-colors shrink-0 shadow-sm">
+                👨‍👩‍👦 Wer seid ihr?
+            </button>
+            <button type="button" onclick="sendQuickReply('Wie kann ich euch kontaktieren?')" class="px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-emerald-950 border border-slate-700 hover:border-emerald-500/50 text-[11px] text-slate-300 hover:text-emerald-300 transition-colors shrink-0 shadow-sm">
+                ✉️ Kontakt
+            </button>
+            <button type="button" onclick="sendQuickReply('Erzähl einen Witz!')" class="px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-emerald-950 border border-slate-700 hover:border-emerald-500/50 text-[11px] text-slate-300 hover:text-emerald-300 transition-colors shrink-0 shadow-sm">
+                😄 Erzähl einen Witz!
+            </button>
+        </div>
+
+        <!-- Chat Eingabezeile -->
+        <form id="chatForm" onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-900/95 border-t border-slate-800 flex items-center space-x-2">
+            <input 
+                type="text" 
+                id="chatInput" 
+                placeholder="Frage eingeben..." 
+                class="glass-input flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500"
+                autocomplete="off"
+            >
+            <button type="submit" class="p-2.5 rounded-xl glow-button-emerald text-white shrink-0 hover:scale-105 active:scale-95 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+            </button>
+        </form>
+
+    </div>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Große Witz-Sammlung mit Anti-Wiederholungs-System
+        const allJokes = [
+            "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht! 👻",
+            "Was macht ein Informatiker im Wald? Er sucht nach der Root! 🌲💻",
+            "Treffen sich zwei Nullen. Sagt die eine: 'Schicker Gürtel!' – war eine Acht! ♾️",
+            "Warum trinken Programmierer keinen Kaffee im Flugzeug? Weil er in die Cloud steigen könnte! ☕✈️",
+            "Wie nennt man einen Bumerang, der nicht zurückkommt? Stock! 🪵",
+            "Was sitzt auf einem Baum und winkt? Ein Huhu! 🦉",
+            "Warum summen Bienen? Weil sie den Text vergessen haben! 🐝🎶",
+            "Was liegt am Strand und spricht undeutlich? Eine Nuschel! 🐚",
+            "Treffen sich zwei Magneten. Sagt der eine: 'Was soll ich heute bloß anziehen?' 🧲",
+            "Was macht ein Mathematiker im Garten? Wurzeln ziehen! 🥕📐",
+            "Wie nennt man ein Kaninchen im Fitnessstudio? Pumpernickel! 🐰💪",
+            "Was ist orange und wandert durch die Berge? Eine Wanderine! 🍊🏔️",
+            "Warum können Seeräuber den Kreis nicht berechnen? Weil sie Pi raten! 🏴‍☠️🔢",
+            "Was sagt ein großer Stift zum kleinen Stift? 'Wachs-mal-stift!' 🖍️",
+            "Treffen sich zwei Kerzen. Fragt die eine: 'Ist Wasser eigentlich gefährlich?' Sagt die andere: 'Davon kannst du ausgehen!' 🕯️",
+            "Was ist gelb, krumm und kann schießen? Eine Bananarchistin! 🍌",
+            "Warum gehen Pilze nie auf Partys? Weil sie keinen Champignon finden! 🍄🥳",
+            "Wie nennt man ein helles Brot? Ein Scheinbrot! 🍞💡",
+            "Was ist weiß, kalt und stört beim Essen? Eine Lawine! ❄️🏔️",
+            "Was sagt das eine Auge zum anderen? 'Zwischen uns stinkt's ganz schön nach Nase!' 👃👀",
+            "Warum fliegen Vögel im Winter in den Süden? Weil es zu Fuß zu weit wäre! 🐦🌍",
+            "Wie nennt man einen Bären, der auf eine Wand starrt? Eine Wand-Bäre! 🐻",
+            "Was ist schwarz-weiß und sitzt auf einer Schaukel? Ein Schwinguin! 🐧",
+            "Was macht ein Clown im Büro? Faxen! 🤡📄",
+            "Treffen sich zwei Fische. Sagt der eine: 'Hi!' Sagt der andere: 'Wo?!' 🦈🐟",
+            "Warum steht ein Pilz im Wald? Weil die Tannen zapfen! 🌲🍄",
+            "Was ist braun, knusprig und schwimmt unter Wasser? Ein U-Brot! 🥖⚓",
+            "Warum haben Elefanten rote Augen? Damit sie sich im Erdbeerfeld verstecken können! Hast du schon mal einen im Erdbeerfeld gesehen? Siehst du, funktioniert! 🍓🐘",
+            "Wie nennt man eine Gruppe von Wölfen, die meditiert? Ein Oooohm-Rudel! 🐺🧘",
+            "Was sagt die Wand zur anderen Wand? 'Wir treffen uns an der Ecke!' 🧱",
+            "Was passiert, wenn man Cola und Bier gleichzeitig trinkt? Man colabiert! 🥤🍺",
+            "Warum essen Skelette kein scharfes Essen? Weil sie kein Mumm in den Knochen haben! 💀🌶️",
+            "Was ist grün und klopft an die Tür? Ein Klopfsalat! 🥬🚪",
+            "Was macht ein Steak unter dem Sofa? Sich versteaken! 🥩🛋️",
+            "Wie nennt man einen schlafenden Dinosaurier? Dinoschnarchus! 🦖💤"
+        ];
+
+        // Shuffle-Warteschlange für garantierte Abwechslung
+        let jokeQueue = [];
+
+        function getNextJoke() {
+            if (jokeQueue.length === 0) {
+                jokeQueue = [...allJokes].sort(() => Math.random() - 0.5);
+            }
+            return jokeQueue.pop();
+        }
+
+        // 1. Sanfter Maus-Glow Effekt & 3D Tilt
+        const cursorGlow = document.getElementById('cursor-glow');
+        const card = document.getElementById('cardContainer');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let currentX = mouseX;
+        let currentY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Sehr dezente Neigung der Hauptkarte zur Maus
+            if (window.innerWidth > 768 && card) {
+                const rect = card.getBoundingClientRect();
+                const cardCenterX = rect.left + rect.width / 2;
+                const cardCenterY = rect.top + rect.height / 2;
+                const deltaX = (e.clientX - cardCenterX) / (window.innerWidth / 2);
+                const deltaY = (e.clientY - cardCenterY) / (window.innerHeight / 2);
+                
+                card.style.transform = `perspective(1000px) rotateY(${deltaX * 2.5}deg) rotateX(${-deltaY * 2.5}deg)`;
+            }
+        });
+
+        // Sanfte Trägheit für den Cursor Glow
+        function animateGlow() {
+            currentX += (mouseX - currentX) * 0.08;
+            currentY += (mouseY - currentY) * 0.08;
+            if (cursorGlow) {
+                cursorGlow.style.left = `${currentX}px`;
+                cursorGlow.style.top = `${currentY}px`;
+            }
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
+
+        // 2. Dezentes, beruhigendes Hintergrund-Partikelnetzwerk
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationFrameId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.8 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.speedY = (Math.random() - 0.5) * 0.35;
+                this.opacity = Math.random() * 0.4 + 0.15;
+                this.color = Math.random() > 0.4 ? '16, 185, 129' : '59, 130, 246'; // Smaragd & Blau
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 22000), 45);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function renderCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Feine Verbindungslinien zwischen nahen Partikeln
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(renderCanvas);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            renderCanvas();
+        });
+
+        // 3. Bild-Fallback
+        function handleImageFallback(imgElement) {
+            imgElement.onerror = null;
+            imgElement.src = 'https://placehold.co/1200x900/0f1f38/ffffff?text=Familie+Absmayr';
+        }
+
+        // 4. E-Mail-Adresse kopieren
+        function copyEmailToClipboard() {
+            const email = "info@absmayr.com";
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("E-Mail-Adresse kopiert: info@absmayr.com");
+            } catch (err) {
+                console.error("Kopieren fehlgeschlagen", err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 5. Toast-Benachrichtigung
+        function showToast(message) {
+            const toast = document.getElementById('copyToast');
+            const toastText = document.getElementById('toastText');
+            if (toastText) toastText.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 6. Nachricht absenden (öffnet Mailprogramm)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const subject = document.getElementById('senderSubject').value;
+            const message = document.getElementById('senderMessage').value;
+
+            const mailSubject = encodeURIComponent(`[absmayr.com] ${subject} (von ${name})`);
+            const mailBody = encodeURIComponent(`Name: ${name}\n\nNachricht:\n${message}\n\n---\nGesendet über absmayr.com`);
+
+            closeModal('messageModal');
+            showToast("E-Mail-Programm wird geöffnet...");
+
+            setTimeout(() => {
+                window.location.href = `mailto:info@absmayr.com?subject=${mailSubject}&body=${mailBody}`;
+            }, 400);
+
+            document.getElementById('contactForm').reset();
+        }
+
+        // 7. Modals
+        function openMessageModal() {
+            openModal('messageModal');
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.add('hidden');
+        }
+
+        window.addEventListener('click', function(e) {
+            ['messageModal', 'impressumModal', 'datenschutzModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (modal && e.target === modal) modal.classList.add('hidden');
+            });
+        });
+
+        // 8. 100% Kostenloser Interaktiver Chatbot
+        let chatOpen = false;
+
+        function toggleChatWindow() {
+            const win = document.getElementById('chatWindow');
+            const openIcon = document.getElementById('chatOpenIcon');
+            const closeIcon = document.getElementById('chatCloseIcon');
+            
+            chatOpen = !chatOpen;
+            
+            if (chatOpen) {
+                win.classList.remove('hidden');
+                setTimeout(() => {
+                    win.classList.remove('scale-95', 'opacity-0');
+                    win.classList.add('scale-100', 'opacity-100');
+                }, 10);
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                document.getElementById('chatInput').focus();
+            } else {
+                win.classList.remove('scale-100', 'opacity-100');
+                win.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => win.classList.add('hidden'), 300);
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        function appendMessage(text, isUser = false) {
+            const container = document.getElementById('chatMessages');
+            const row = document.createElement('div');
+            row.className = `flex items-start space-x-2 ${isUser ? 'justify-end' : ''}`;
+
+            if (isUser) {
+                row.innerHTML = `
+                    <div class="bg-emerald-600 text-white rounded-2xl rounded-tr-none p-3 shadow-md max-w-[85%] leading-relaxed">
+                        ${escapeHtml(text)}
+                    </div>
+                `;
+            } else {
+                row.innerHTML = `
+                    <div class="w-6 h-6 rounded-full bg-emerald-950 border border-emerald-500/40 flex items-center justify-center text-emerald-300 text-[10px] shrink-0 font-bold">A</div>
+                    <div class="bg-slate-800/90 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-none p-3 shadow-md max-w-[85%] leading-relaxed">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            container.appendChild(row);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function sendQuickReply(question) {
+            document.getElementById('chatInput').value = question;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        function getBotResponse(input) {
+            const text = input.toLowerCase().trim();
+
+            if (text.includes('witz') || text.includes('spaß') || text.includes('joke') || text.includes('lachen')) {
+                const joke = getNextJoke();
+                return `${joke}`;
+            }
+            if (text.includes('wer') || text.includes('familie') || text.includes('ihr') || text.includes('über') || text.includes('hallo') || text.includes('servus')) {
+                return "Wir sind Familie Absmayr! Schön, dass Sie unsere Website <strong>absmayr.com</strong> besuchen. ✨";
+            }
+            if (text.includes('kontakt') || text.includes('mail') || text.includes('schreiben') || text.includes('erreichen') || text.includes('adresse')) {
+                return "Sie erreichen uns jederzeit unter <a href='mailto:info@absmayr.com' class='text-emerald-400 underline font-medium'>info@absmayr.com</a> oder direkt über den Button 'Nachricht schreiben'!";
+            }
+            if (text.includes('danke') || text.includes('super') || text.includes('cool') || text.includes('toll')) {
+                return "Sehr gerne! Bei Fragen einfach melden oder uns direkt eine E-Mail schreiben. 😊";
+            }
+
+            // Standard-Antwort mit Formular-Verweis
+            return "Gerne können Sie uns direkt eine Nachricht an <a href='mailto:info@absmayr.com' class='text-emerald-400 underline font-medium'>info@absmayr.com</a> senden!";
+        }
+
+        function handleChatSubmit(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage(text, true);
+            input.value = '';
+
+            // Kurze Tipp-Verzögerung für natürliches Gefühl
+            setTimeout(() => {
+                const reply = getBotResponse(text);
+                appendMessage(reply, false);
+            }, 450);
+        }
+    </script>
+</body>
+</html>
