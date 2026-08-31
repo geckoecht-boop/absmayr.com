@@ -276,8 +276,23 @@
                     <input 
                         type="text" 
                         id="senderName" 
+                        name="name"
                         required 
                         placeholder="Vorname Nachname" 
+                        class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5" for="senderEmail">
+                        Ihre E-Mail-Adresse (für unsere Antwort)
+                    </label>
+                    <input 
+                        type="email" 
+                        id="senderEmail" 
+                        name="email"
+                        required 
+                        placeholder="ihre.adresse@beispiel.de" 
                         class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500"
                     >
                 </div>
@@ -289,6 +304,7 @@
                     <input 
                         type="text" 
                         id="senderSubject" 
+                        name="subject"
                         required 
                         placeholder="Betreff Ihrer Anfrage" 
                         class="glass-input w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500"
@@ -301,6 +317,7 @@
                     </label>
                     <textarea 
                         id="senderMessage" 
+                        name="message"
                         required 
                         rows="4" 
                         placeholder="Ihre Nachricht an info@absmayr.com..." 
@@ -308,15 +325,18 @@
                     ></textarea>
                 </div>
 
+                <!-- Status-Meldung -->
+                <div id="formStatusMessage" class="hidden text-xs rounded-xl p-3"></div>
+
                 <div class="pt-2 flex items-center justify-end space-x-3">
                     <button type="button" onclick="closeModal('messageModal')" class="px-4 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
                         Abbrechen
                     </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl glow-button-emerald text-white text-sm font-semibold transition-all inline-flex items-center">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="submit" id="submitBtn" class="px-6 py-2.5 rounded-xl glow-button-emerald text-white text-sm font-semibold transition-all inline-flex items-center">
+                        <svg id="submitBtnIcon" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
                         </svg>
-                        Absenden
+                        <span id="submitBtnText">Absenden</span>
                     </button>
                 </div>
             </form>
@@ -636,61 +656,102 @@
             renderCanvas();
         });
 
-        // 3. Bild-Fallback
-        function handleImageFallback(imgElement) {
-            imgElement.onerror = null;
-            imgElement.src = 'https://placehold.co/1200x900/0f1f38/ffffff?text=Familie+Absmayr';
+        // 3. Fallback-Behandlung falls absmayr.jpg noch nicht im Pfad liegt
+        function handleImageFallback(img) {
+            img.onerror = null;
+            img.src = 'https://placehold.co/800x600/0f1f38/34d399?text=Familie+Absmayr';
         }
 
-        // 4. E-Mail-Adresse kopieren
+        // 4. E-Mail in die Zwischenablage kopieren
         function copyEmailToClipboard() {
             const email = "info@absmayr.com";
-            const tempInput = document.createElement("textarea");
+            const tempInput = document.createElement("input");
             tempInput.value = email;
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
-                document.execCommand('copy');
-                showToast("E-Mail-Adresse kopiert: info@absmayr.com");
+                document.execCommand("copy");
+                showToast("E-Mail-Adresse kopiert: " + email);
             } catch (err) {
-                console.error("Kopieren fehlgeschlagen", err);
+                showToast("Fehler beim Kopieren");
             }
             document.body.removeChild(tempInput);
         }
 
-        // 5. Toast-Benachrichtigung
-        function showToast(message) {
+        // 5. Toast-Benachrichtigung anzeigen
+        function showToast(text) {
             const toast = document.getElementById('copyToast');
             const toastText = document.getElementById('toastText');
-            if (toastText) toastText.textContent = message;
-            
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+            if (toast) {
+                if (toastText && text) toastText.textContent = text;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2800);
+            }
         }
 
-        // 6. Nachricht absenden (öffnet Mailprogramm)
-        function handleFormSubmit(event) {
+        // 6. Nachricht direkt online im Hintergrund absenden (ohne E-Mail-Programm zu öffnen)
+        async function handleFormSubmit(event) {
             event.preventDefault();
-            const name = document.getElementById('senderName').value;
-            const subject = document.getElementById('senderSubject').value;
-            const message = document.getElementById('senderMessage').value;
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const statusBox = document.getElementById('formStatusMessage');
+            
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('senderSubject').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
 
-            const mailSubject = encodeURIComponent(`[absmayr.com] ${subject} (von ${name})`);
-            const mailBody = encodeURIComponent(`Name: ${name}\n\nNachricht:\n${message}\n\n---\nGesendet über absmayr.com`);
+            if (!name || !email || !message) return;
 
-            closeModal('messageModal');
-            showToast("E-Mail-Programm wird geöffnet...");
+            // Button Ladezustand
+            submitBtn.disabled = true;
+            submitBtnText.textContent = "Wird gesendet...";
+            statusBox.className = "text-xs rounded-xl p-3 bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 block";
+            statusBox.textContent = "Nachricht wird übertragen...";
 
-            setTimeout(() => {
-                window.location.href = `mailto:info@absmayr.com?subject=${mailSubject}&body=${mailBody}`;
-            }, 400);
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/info@absmayr.com", {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        Name: name,
+                        Email: email,
+                        Betreff: subject,
+                        Nachricht: message,
+                        _subject: `[absmayr.com] Neue Nachricht von ${name}: ${subject}`,
+                        _template: "table"
+                    })
+                });
 
-            document.getElementById('contactForm').reset();
+                if (response.ok) {
+                    statusBox.className = "text-xs rounded-xl p-3 bg-emerald-900/60 border border-emerald-400 text-emerald-200 block";
+                    statusBox.innerHTML = "✅ <strong>Vielen Dank!</strong> Ihre Nachricht wurde erfolgreich an info@absmayr.com gesendet.";
+                    document.getElementById('contactForm').reset();
+                    showToast("Nachricht erfolgreich gesendet!");
+                    
+                    setTimeout(() => {
+                        closeModal('messageModal');
+                        statusBox.classList.add('hidden');
+                    }, 2500);
+                } else {
+                    throw new Error("Fehler bei der Übermittlung");
+                }
+            } catch (err) {
+                console.error("Versandfehler:", err);
+                statusBox.className = "text-xs rounded-xl p-3 bg-rose-950/60 border border-rose-500/50 text-rose-300 block";
+                statusBox.textContent = "Fehler beim Senden. Bitte schreiben Sie direkt an info@absmayr.com.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = "Absenden";
+            }
         }
 
         // 7. Modals
